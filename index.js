@@ -1,9 +1,13 @@
 require('dotenv').config()
 const express = require('express');
 const cors = require('cors');
+const mongodbConfig = require('./dbConfig/mongodbConfig');
 const  route = require('./route');
 const app = express()
 const port = 5000
+
+
+mongodbConfig()
 
 app.use(express.json())
 app.use(cors())
