@@ -12,7 +12,4 @@ yarn-error.log*
 lerna-debug.log*
 
 # Environment variables
-.env
-.env.local
-.env.*.local
 

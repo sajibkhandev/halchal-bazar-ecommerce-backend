@@ -34,7 +34,7 @@ const registrationController=async(req,res)=>{
         })
 
         registration.save()
-        res.send({success:"registration successful"})
+        res.send({success:"Registration Successful"})
      }
      
         

@@ -6,3 +6,6 @@ const mongodbConfig=()=>{
 
 }
 module.exports= mongodbConfig
+
+
+// mongodb+srv://node2604:GwJxnHu5gFPH9JIi@cluster0.3bx0103.mongodb.net/node2604?compressors=zlib
