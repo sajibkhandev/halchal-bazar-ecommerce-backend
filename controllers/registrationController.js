@@ -1,5 +1,6 @@
 const emailRegex = require("../helpers/emailRegex");
 const Registration = require('../models/registrationSchema')
+const bcrypt = require('bcrypt');
 
 const registrationController=async(req,res)=>{
     let { username,email,password}=req.body
@@ -26,15 +27,23 @@ const registrationController=async(req,res)=>{
         res.send({error:"User Existed"})
 
      }else{
-        let registration= new Registration({
+
+        bcrypt.hash(password, 10, function(err, hash) {
+
+            let registration= new Registration({
             username:username,
             email:email,
-            password:password,
+            password:hash,
 
         })
 
         registration.save()
         res.send({success:"Registration Successful"})
+            
+            
+    
+     });
+        
      }
      
         

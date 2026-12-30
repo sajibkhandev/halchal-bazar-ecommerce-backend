@@ -1,21 +1,36 @@
 const Registration = require('../models/registrationSchema')
+const bcrypt = require('bcrypt');
 const loginController =async(req,res)=>{
+
     let {email,password}=req.body
-   console.log(email)
-   console.log(password)
-   let alldata = await Registration.findOne({email:email})
-   if(alldata){
-    if(alldata.password==password){
-        res.send({success:"login successfull"})
+
+    // console.log(email);
+    // console.log(password);
+
+  let singleuser = await Registration.findOne({email:email})
+    if(singleuser){
+        bcrypt.compare(password, singleuser.password, function(err, result) {
+        //    console.log(result);
+           if(result){
+            res.send({success:"Login Successful"})
+           }else{
+             res.send({error:"Invalid Credential"})
+
+           }
+    
+      });
+       
+        
+
     }else{
-        res.send({errro:"Invalid Credintial"})
+        res.send({error:"Invalid Credential"})
 
     }
+    
+  
 
-   }else{
-    res.send({errro:"Invalid Credintial"})
-   }
- 
+    
+
 
   
    
